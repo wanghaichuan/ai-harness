@@ -12,10 +12,22 @@ ai-harness/
 ├── README.md                # 本文件：复用指南
 ├── AGENTS.md                # AI Agent 入口导航模板（改「项目身份」即可用）
 ├── CLAUDE.md                # 行为约束模板（含编码前置动作：codegraph + 记忆；数据库脚本禁止 AI 执行）
+├── .claude/
+│   └── agents/
+│       └── code-style.md    # Java 代码编写标准 agent（写码时 @code-style）
 ├── docs/
 │   ├── README.md            # 知识库结构说明（怎么组织 docs）
+│   ├── product/
+│   │   └── index.md         # 产品规则模板（业务边界/角色/字典/审计）
+│   ├── standards/
+│   │   ├── java-coding.md   # Java 编码标准 SSOT（whc 风格，code-style agent 的事实源）
+│   │   ├── database.md      # 数据库规范模板（命名/ORM/迁移/安全清单）
+│   │   └── testing.md       # 测试规范模板（策略/命名/Mock/要求）
 │   └── guides/
 │       ├── AI开发协作维护指南.md  # 标准定位/开发流程/修改/验证/工作流模板
+│       ├── 业务词到代码入口索引.md # 业务词→Controller/路由 模板
+│       ├── 技能使用手册.md   # 编码各阶段该用哪些 AI 技能
+│       ├── codegraph安装与使用.md  # CodeGraph 安装与日常命令
 │       └── 复用检查清单.md   # 新项目接入 harness 的检查清单
 └── openspec/
     ├── README.md            # 变更工件（提案/设计/任务）中文命名规范

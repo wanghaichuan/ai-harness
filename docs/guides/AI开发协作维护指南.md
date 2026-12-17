@@ -12,7 +12,7 @@
 | 1 | 业务词索引 `docs/guides/业务词到代码入口索引.md` | 业务词对应哪个 Controller/Service |
 | 2 | 产品规则 `docs/product/` | 需求是否越界 |
 | 3 | 隐性约定 `docs/architecture/implicit-contracts.md` | 历史坑点、口头约定 |
-| 4 | 规范 `docs/standards/` | SQL/测试硬性标准 |
+| 4 | 规范 `docs/standards/` | SQL/测试/Java 形态硬性标准（`java-coding.md`，疑问 `@code-style`） |
 | 5 | 版本文档 `docs/versions/<版本>/` | PRD、接口清单、库表设计 |
 | 6 | 变更工件 `openspec/changes/`（或 `archive/`） | 提案/设计/任务范围 |
 
@@ -59,6 +59,7 @@
 - **编码前更新 codegraph 和记忆**
 - 四原则：编码前思考 / 简洁优先 / 精准修改 / 目标驱动执行
 - 硬性红线（按项目补全）：禁改环境配置、禁改已有迁移 SQL、禁 AI 执行数据库脚本、禁危险命令、不跨层调用、SQL 禁 `${}` 拼接
+- Java 形态禁止清单见 `docs/standards/java-coding.md`（A7/B 节），写码疑问 `@code-style`
 
 ---
 
