@@ -1,8 +1,8 @@
-# Java 编码标准（whc）
+# Java 编码标准（模板）
 
 > **唯一事实源（SSOT）**：Java/Spring 代码编写规范。写/改代码前必读；有疑问 `@code-style` agent。
 > 来源：ecm 项目成熟模块（产品碳足迹 PCF、供应链碳管理、碳核算记录）实战沉淀。
-> 结构：**Part A 通用规范**（换技术栈前必须遵守）+ **Part B whc 惯例**（换人可整体替换）。
+> 结构：**Part A 通用规范**（换技术栈前必须遵守）+ **Part B 项目/个人惯例**（按团队约定补全，换人可整体替换）。
 
 ---
 
@@ -113,23 +113,23 @@ CRUD 路由约定：`GET /`、`GET /{id}`、`POST`、`PUT /{id}`、`DELETE /{id}
 
 ---
 
-## Part B whc 惯例
+## Part B 项目/个人惯例
 
-> 换人维护时本 Part 可整体替换；Part A 尽量保留。
+> 本 Part 按团队/作者约定补全后使用；换人维护时可整体替换。Part A 尽量保留。
 
 ### B1. 文件头与作者
 
 ```java
 /**
- * 碳核算记录控制器
- * 涉及1个主表和8个子表的级联操作
+ * 【类中文名】控制器
+ * 涉及【级联范围/业务职责】
  *
- * @author whc
- * @since 2026-12-17
+ * @author 【作者名】
+ * @since 【yyyy-MM-dd】
  */
 ```
 
-- `@author whc`；`@since` 一律 `yyyy-MM-dd`（短横线，不用 `2026/7/6` 斜杠）
+- `@author` 填实际作者（如项目约定的登录名/工号）；`@since` 一律 `yyyy-MM-dd`（短横线，不用 `2026/7/6` 斜杠）
 - 类头 Javadoc：名称 + 业务职责/级联范围（两行以上）；公有方法写「做什么 + 边界行为 + @param/@return」
 - 字段注释写业务含义与格式（如 `格式：yyyy-MM`、`1-草稿 2-开始核算 3-核算完成`）
 - 常量注释说明来源（如 `44/12 分子量比`、`对齐 PRD`）
@@ -187,8 +187,8 @@ public enum XxxEnum implements StatusInterface {
  * 示例业务控制器
  * 涉及1个主表的增删改查
  *
- * @author whc
- * @since 2026-12-17
+ * @author 【作者名】
+ * @since 【yyyy-MM-dd】
  */
 @Menu(menu = MenuEnum.XXX)
 @RestController
@@ -232,8 +232,8 @@ public class FrontExampleDataController extends AbstractBaseController {
 /**
  * 示例业务服务
  *
- * @author whc
- * @since 2026-12-17
+ * @author 【作者名】
+ * @since 【yyyy-MM-dd】
  */
 @Slf4j
 @Service

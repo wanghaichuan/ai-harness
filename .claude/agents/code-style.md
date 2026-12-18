@@ -28,7 +28,7 @@ tools: Read, Write, Edit, Grep, Glob
 
 ## 最小骨架速查
 
-- **类头**：中文 Javadoc（名称+业务职责）+ `@author whc` + `@since yyyy-MM-dd`（当日）
+- **类头**：中文 Javadoc（名称+业务职责）+ `@author 【项目约定作者】` + `@since yyyy-MM-dd`（当日）
 - **方法**：中文 Javadoc（做什么+边界+@param/@return）；复杂步骤 `// 1. … // 2. …` 中文编号
 - **错误码**：`enum implements StatusInterface`，五位码按域分段，每条上方块注释，消息中文
 - **主子表**：add → `saveChildTables`；update **先删后插**；delete 子表→主表逻辑删
@@ -38,7 +38,7 @@ tools: Read, Write, Edit, Grep, Glob
 
 ## 输出要求
 
-- 生成/改写的代码必须包含：完整注解组合、中文 Javadoc、`@author whc`、`@since` 当日日期
+- 生成/改写的代码必须包含：完整注解组合、中文 Javadoc、`@author`（按项目约定填实际作者，不硬编码）、`@since` 当日日期
 - 自检时按条列出违规项 → 引用 `java-coding.md` 对应章节（A2/A3/A4…）→ 给出修复后片段
 - 不确定的业务规则不要猜，回主会话或查 `docs/`
 

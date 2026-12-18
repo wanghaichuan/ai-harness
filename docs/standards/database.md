@@ -68,12 +68,26 @@ for (int i = 0; i < list.size(); i += batchSize) {
 - 默认隔离级别即可，如需修改需注释说明原因
 - 只读查询使用 `@Transactional(readOnly = true)`
 
-## DB 迁移规范
+## SQL 存放与迁移规范
 
-- 初始化 SQL：【路径，如 `db/migration/vX.Y.Z_init.sql`】（**不可修改**）
-- 增量变更：创建新的迁移脚本，包含 DDL 和 DML
-- 迁移脚本必须是幂等的（使用 `IF NOT EXISTS` / `IF EXISTS`）
-- 迁移脚本需经 SQL 风险审查
+> **不绑定 Flyway/Liquibase**：不要求 `db/migration/` 目录；脚本按「基础 / 版本」两类归位到 docs。
+
+### 目录约定
+
+| 类型 | 落位 | 说明 |
+|------|------|------|
+| 系统基础 SQL | `docs/database/base/` | 建库初始化、基础字典/种子数据；入库后**不可修改** |
+| 版本增量 SQL | `docs/versions/<版本>/开发/` | 与该版本的库设计文档、接口清单同目录；文件名带业务/方言，如 `能流分析_pg.sql`、`carbon_accounting_tables.sql` |
+| 专项/预研 SQL | `docs/【预研目录】/`（可选） | 预研、迁移演练脚本，不进 base |
+
+若项目使用 Flyway 等迁移工具，可另行配置扫描目录，但 **docs 内归档仍是权威副本**。
+
+### 编写要求
+
+- 增量脚本含 DDL + DML；必须幂等（`IF NOT EXISTS` / `IF EXISTS`）
+- 多方言共存时文件名标注目标库（`_pg.sql` / `_mysql.sql`）
+- 已入库的基础 SQL / 历史版本 SQL **禁止修改**——新变更走新的增量脚本
+- 脚本需经 SQL 风险审查
 - **脚本由人手动执行，禁止 AI 自行执行**
 
 ## JSON 字段（如适用）
