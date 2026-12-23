@@ -34,7 +34,7 @@ propose（提案）  →  apply（实施）  →  verify（对齐校验）  → 
 - **分层**：【如 Controller → Service → Mapper】，禁止跨层调用
 - **Java 编码标准**：`docs/standards/java-coding.md`（形态/模板/禁止清单；疑问 `@code-style`）
 - **数据库规范**：`docs/standards/database.md`
-- **测试规范**：`docs/standards/testing.md`
+- **测试规范**：`docs/standards/testing.md`；**Web/UI**：`docs/standards/web-testing.md`（Playwright 为主，Computer Use 兜底）
 
 ## 评审流程（apply 后、archive 前）
 

@@ -79,3 +79,11 @@ spring:
 ```
 
 确保测试数据库与开发数据库隔离，避免污染开发数据。
+
+## UI/E2E 测试
+
+Web/UI 自动化不在本文范围，见 `docs/standards/web-testing.md`。
+
+- **主策略**：Playwright CLI / `playwright test` 跑功能回归（进 CI）
+- **兜底**：仅 Canvas/视觉判定/跨应用等难点步骤用 Computer Use，能回写则回写
+- 用例与报告归档：`docs/versions/<版本>/测试/`

@@ -27,7 +27,8 @@ ai-harness/
 │   ├── standards/
 │   │   ├── java-coding.md   # Java 编码标准 SSOT（code-style agent 的事实源）
 │   │   ├── database.md      # 数据库规范模板（命名/ORM/SQL存放/安全清单）
-│   │   └── testing.md       # 测试规范模板（策略/命名/Mock/要求）
+│   │   ├── testing.md       # 测试规范模板（策略/命名/Mock/要求）
+│   │   └── web-testing.md   # Web/UI 测试选型（Playwright 为主 + Computer Use 兜底）
 │   ├── database/
 │   │   └── README.md        # 系统基础 SQL 归位（base/ 不可修改；版本 SQL 进 versions/）
 │   └── guides/
