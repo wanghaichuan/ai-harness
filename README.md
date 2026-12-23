@@ -16,7 +16,8 @@ ai-harness/
 │   ├── agents/
 │   │   └── code-style.md    # Java 代码编写标准 agent（写码时 @code-style）
 │   └── skills/
-│       └── harness-init/    # 新项目接入技能（/harness-init）
+│       ├── harness-init/    # 新项目接入技能（/harness-init）
+│       └── playwright-cli/  # 浏览器自动化技能（Web 测试探索/写用例）
 ├── docs/
 │   ├── README.md            # 知识库结构说明（怎么组织 docs）
 │   ├── architecture/
