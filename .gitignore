@@ -1,4 +1,5 @@
 # IDE
 .idea/
-# Playwright CLI output (may contain credentials)
+# Playwright CLI config/output (may contain credentials)
+.playwright/
 .playwright-cli/

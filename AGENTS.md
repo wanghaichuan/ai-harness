@@ -1,6 +1,7 @@
 # AGENTS.md — AI Agent 入口导航（模板）
 
 > **角色：地图，不是百科全书。** 复制本模板后按项目实际路径改链接。
+> **跨工具约定**：本文件与 `docs/` 是所有工具通用入口；agent/skill 定义放非隐藏目录 `harness/`（`harness/agents/`、`harness/skills/`）。Claude Code 读 `.claude/` 下由 `node scripts/sync-harness-assets.mjs` 生成的同步副本。
 
 ## 进入项目第一步（标准定位顺序）
 

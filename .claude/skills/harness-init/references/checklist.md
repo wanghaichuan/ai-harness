@@ -25,7 +25,7 @@
 
 | # | 项 | skill 何时提醒 |
 |---|----|---------------|
-| 15 | 团队 skills 拷入 `.claude/skills/` | 用户提到评审四连 |
+| 15 | 团队 skills 拷入 `harness/skills/`（再跑 `node scripts/sync-harness-assets.mjs` 生成 `.claude/` 副本） | 用户提到评审四连 |
 | 16 | 只读 reviewer agent | 用户提到独立评审 |
 | 17 | `code-style` agent | Java 项目 |
 | 18 | 忽略清单含 `.codegraph/` `target/` `logs/` | 探测到 git/svn |

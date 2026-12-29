@@ -12,12 +12,21 @@ ai-harness/
 ├── README.md                # 本文件：复用指南
 ├── AGENTS.md                # AI Agent 入口导航模板（改「项目身份」即可用）
 ├── CLAUDE.md                # 行为约束模板（含编码前置动作：codegraph + 记忆；数据库脚本禁止 AI 执行）
-├── .claude/
+├── .claude/                 # Claude Code 原生目录（harness/ 的同步副本）
 │   ├── agents/
 │   │   └── code-style.md    # Java 代码编写标准 agent（写码时 @code-style）
 │   └── skills/
 │       ├── harness-init/    # 新项目接入技能（/harness-init）
 │       └── playwright-cli/  # 浏览器自动化技能（Web 测试探索/写用例）
+├── harness/                 # 跨工具公共目录（非隐藏，任何工具可读；agents/skills 事实源）
+│   ├── README.md            # 跨工具说明：工具怎么读、怎么同步
+│   ├── agents/
+│   │   └── code-style.md    # Java 代码编写标准 agent（事实源）
+│   └── skills/
+│       ├── harness-init/    # 新项目接入技能（事实源）
+│       └── playwright-cli/  # 浏览器自动化技能（事实源）
+├── scripts/
+│   └── sync-harness-assets.mjs  # 同步 harness/ → .claude/（--check 校验）
 ├── docs/
 │   ├── README.md            # 知识库结构说明（怎么组织 docs）
 │   ├── architecture/
@@ -44,6 +53,8 @@ ai-harness/
         └── README.md        # 变更目录用处说明
 ```
 
+> **跨工具兼容**：agents/skills 的唯一事实源在非隐藏目录 `harness/`（读不到点目录的工具也能读取）；Claude Code 读 `.claude/` 下的同步副本。修改 `harness/` 后运行 `node scripts/sync-harness-assets.mjs`（`--check` 可校验一致性）。
+
 ## 核心理念
 
 | 原则 | 落脚点 | 说明 |
@@ -55,7 +66,7 @@ ai-harness/
 
 ## 复用步骤
 
-1. 复制本目录到新项目（如 `<新项目>/repo`）
+1. 复制本目录到新项目（如 `<新项目>/ai-harness`等等）
 2. 填 `CLAUDE.md` 的「项目身份 / 模块结构 / 禁止事项」
 3. 填 `AGENTS.md` 的导航链接（指向实际 docs）
 4. 按 `docs/guides/复用检查清单.md` 逐项核对
