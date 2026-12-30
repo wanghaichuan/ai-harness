@@ -41,6 +41,9 @@ ai-harness/
 │   │   └── web-testing.md   # Web/UI 测试选型（Playwright 为主 + Computer Use 兜底）
 │   ├── database/
 │   │   └── README.md        # 系统基础 SQL 归位（base/ 不可修改；版本 SQL 进 versions/）
+│   ├── versions/
+│   │   ├── README.md        # 版本化交付文档归位说明
+│   │   └── vX.Y.Z/          # 版本模板（复制改名；需求/开发/测试/设计，设计不上传）
 │   └── guides/
 │       ├── AI开发协作维护指南.md  # 标准定位/开发流程/修改/验证/工作流模板
 │       ├── 业务词到代码入口索引.md # 业务词→Controller/路由 模板
